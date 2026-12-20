@@ -57,7 +57,7 @@ const PROGRAM = [
     { title: "야경", crew: "V. 윤다영 / cho. 이정주, 이진성 / Eg1. 김태연 / Eg2. 박평재 / K. 이유진 / B. 노재민 / D. 민정현" },
     { title: "Please Don't Fall", crew: "V. 이선우 / cho. 이정주 / Eg1. 이상훈(29기) / Eg2. 박평재 / K. 이유진 / B. 박우영 / D. 민정현" },
     { title: "커튼콜", crew: "V. 이재훈 / Ag. 손은재 / Eg. 조현모 / B. 이석준 / K1. 신성용 / K2. 김태희 / D. 김동윤" },
-    { title: "엔딩곡 및 단가", crew: "파도소리 가족 모두" },
+    { title: "엔딩곡 및 단가", crew: "V. 파도소리 가족 모두 / Ag. 김동윤 / Eg. 하승현 / B. 조형상 / K. 전현서, 한진성 / D. 강윤호" },
   ]},
 ];
 

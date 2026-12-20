@@ -146,6 +146,27 @@ main, footer, .nav { position: relative; z-index: 1; }
 .photo-grid figure:hover figcaption { opacity: 1; }
 .empty { color: var(--muted); padding: 48px; text-align: center; background: var(--bg-2); border-radius: 20px; column-span: all; margin: 0; }
 
+/* family roster */
+.fam-head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin: -12px 0 28px; }
+.fam-head .note { margin: 0; }
+#fam-search {
+  font: inherit; font-size: 16px; color: var(--cream); background: var(--bg-2);
+  border: 1px solid rgba(244, 238, 223, .25); border-radius: 999px; padding: 10px 20px; min-height: 44px; width: min(100%, 280px);
+}
+#fam-search::placeholder { color: var(--muted); }
+.roster {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 0 48px;
+}
+.roster li {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: baseline;
+  padding: 12px 0; border-bottom: 1px solid rgba(244, 238, 223, .08);
+}
+.roster li[hidden] { display: none; }
+.roster .gen { font-family: var(--serif); color: var(--gold); font-size: 22px; text-align: right; }
+.roster .names { margin: 0; font-size: 15px; }
+.roster .hit { background: var(--red); color: #fff; border-radius: 4px; padding: 0 4px; }
+
 /* lightbox */
 .lightbox {
   position: fixed; inset: 0; z-index: 50; background: rgba(15, 14, 14, .95);

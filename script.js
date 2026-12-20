@@ -124,6 +124,35 @@
   }
   renderPhotos(null);
 
+  // 파도소리 가족 (기수별 명단)
+  const gens = Object.entries(ROSTER).map(([g, names]) => ({ g, names: names.split(", ") }));
+  const total = gens.reduce((a, x) => a + x.names.length, 0);
+  $("fam-count").textContent = `1기부터 ${gens.length}기까지, ${total}명의 파도소리 가족`;
+  const rows = gens.map(({ g, names }) => {
+    const li = el("li");
+    li.append(el("span", "gen", g + "기"));
+    const p = el("p", "names");
+    names.forEach((n, i) => {
+      if (i) p.append(", ");
+      p.append(el("span", null, n));
+    });
+    li.append(p);
+    $("roster").append(li);
+    return li;
+  });
+  $("fam-search").addEventListener("input", (e) => {
+    const q = e.target.value.replace(/\s/g, "");
+    rows.forEach((li) => {
+      let hit = false;
+      li.querySelectorAll(".names span").forEach((sp) => {
+        const m = q && sp.textContent.replace(/\s/g, "").includes(q);
+        sp.classList.toggle("hit", !!m);
+        if (m) hit = true;
+      });
+      li.hidden = !!q && !hit;
+    });
+  });
+
   // 눈 내리는 효과
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const c = $("snow"), ctx = c.getContext("2d");

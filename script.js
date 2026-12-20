@@ -24,8 +24,8 @@
   // 공연 순서 (팜플렛의 트리 아이콘)
   const tree =
     '<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path fill="#f4eedf" d="M8 0l4 5H10l4 5h-2.5L16 15H9v3H7v-3H0l4.5-5H2l4-5H4z"/></svg>';
-  const ROLE = { V: "보컬", cho: "코러스", Ag: "어쿠스틱", Eg: "일렉", Eg1: "일렉 1", Eg2: "일렉 2",
-    K: "건반", K1: "건반 1", K2: "건반 2", B: "베이스", D: "드럼", Caj: "카혼" };
+  const ROLE = { V: "V.", cho: "Cho.", Ag: "Ag", Eg: "Eg", Eg1: "Eg 1", Eg2: "Eg 2",
+    K: "K", K1: "K 1", K2: "K 2", B: "B", D: "D", Caj: "Caj" };
   PROGRAM.forEach((part) => {
     const box = el("div", "part");
     box.append(el("h3", null, part.part));

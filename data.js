@@ -31,8 +31,9 @@ const LETTERS = [
   },
 ];
 
-// 공연 순서. 세션 표기는 팜플렛 그대로 적고, 사이트에서는 한글 이름으로 보여줘요.
+// 공연 순서. 세션 표기는 팜플렛 그대로 적어요.
 //   V 보컬, cho 코러스, Ag 어쿠스틱 기타, Eg 일렉 기타, K 건반, B 베이스, D 드럼, Caj 카혼
+//   사이트에는 V. / Cho. / Eg 1 / K 1 / B / D 형태로 보여요.
 const PROGRAM = [
   { part: "1부", songs: [
     { title: "A Thousand Miles", crew: "V. 박유빈 / Eg. 하승현 / B. 이석준 / K1. 김도은 / K2. 김태희 / D. 강윤호" },
@@ -56,8 +57,6 @@ const PROGRAM = [
     { title: "야경", crew: "V. 윤다영 / cho. 이정주, 이진성 / Eg1. 김태연 / Eg2. 박평재 / K. 이유진 / B. 노재민 / D. 민정현" },
     { title: "Please Don't Fall", crew: "V. 이선우 / cho. 이정주 / Eg1. 이상훈(29기) / Eg2. 박평재 / K. 이유진 / B. 박우영 / D. 민정현" },
     { title: "커튼콜", crew: "V. 이재훈 / Ag. 손은재 / Eg. 조현모 / B. 이석준 / K1. 신성용 / K2. 김태희 / D. 김동윤" },
-  ]},
-  { part: "엔딩", songs: [
     { title: "엔딩곡 및 단가", crew: "파도소리 가족 모두" },
   ]},
 ];

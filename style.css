@@ -112,7 +112,6 @@ main, footer, .nav { position: relative; z-index: 1; }
 .crew dt { color: var(--muted); }
 .crew dd { margin: 0; }
 .crew .vo { flex-basis: 100%; }
-.crew .vo dd { color: var(--gold); }
 
 /* videos */
 .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 28px; }

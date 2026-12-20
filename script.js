@@ -24,6 +24,8 @@
   // 공연 순서 (팜플렛의 트리 아이콘)
   const tree =
     '<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path fill="#f4eedf" d="M8 0l4 5H10l4 5h-2.5L16 15H9v3H7v-3H0l4.5-5H2l4-5H4z"/></svg>';
+  const ROLE = { V: "보컬", cho: "코러스", Ag: "어쿠스틱", Eg: "일렉", Eg1: "일렉 1", Eg2: "일렉 2",
+    K: "건반", K1: "건반 1", K2: "건반 2", B: "베이스", D: "드럼", Caj: "카혼" };
   PROGRAM.forEach((part) => {
     const box = el("div", "part");
     box.append(el("h3", null, part.part));
@@ -32,7 +34,14 @@
       const li = el("li");
       li.insertAdjacentHTML("beforeend", tree);
       li.append(el("span", "song", s.title));
-      if (s.v) li.append(el("span", "v", "V. " + s.v));
+      const dl = el("dl", "crew");
+      s.crew.split(" / ").forEach((c) => {
+        const m = c.match(/^(\w+)\.\s*(.+)$/);
+        const row = el("div", m && m[1] === "V" ? "vo" : "");
+        row.append(el("dt", null, m ? ROLE[m[1]] || m[1] : ""), el("dd", null, m ? m[2] : c));
+        dl.append(row);
+      });
+      li.append(dl);
       ol.append(li);
     });
     box.append(ol);
@@ -114,18 +123,6 @@
     });
   }
   renderPhotos(null);
-
-  // 팜플렛
-  const pages = PAMPHLET.map((src, i) => ({ src, caption: `팜플렛 ${i + 1} / ${PAMPHLET.length}` }));
-  pages.forEach((p, i) => {
-    const b = el("button");
-    b.setAttribute("aria-label", p.caption + " 크게 보기");
-    const img = document.createElement("img");
-    img.src = p.src; img.alt = p.caption; img.loading = "lazy";
-    b.append(img);
-    b.addEventListener("click", () => open(pages, i));
-    $("strip").append(b);
-  });
 
   // 눈 내리는 효과
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -31,33 +31,34 @@ const LETTERS = [
   },
 ];
 
-// 공연 순서. v: 보컬
+// 공연 순서. 세션 표기는 팜플렛 그대로 적고, 사이트에서는 한글 이름으로 보여줘요.
+//   V 보컬, cho 코러스, Ag 어쿠스틱 기타, Eg 일렉 기타, K 건반, B 베이스, D 드럼, Caj 카혼
 const PROGRAM = [
   { part: "1부", songs: [
-    { title: "A Thousand Miles", v: "박유빈" },
-    { title: "첫 눈에 널 사랑할 수는 없었을까", v: "정현준" },
-    { title: "그댈 마주하는건 힘들어", v: "김동윤, 이상훈(36기)" },
-    { title: "뚜빠뚜빠띠", v: "이석준, 강윤호, 이상훈(36기)" },
-    { title: "달춤", v: "이민서" },
-    { title: "Attention", v: "권세영, 박유빈, 김도은" },
-    { title: "미로", v: "하승현" },
-    { title: "Don't Be Afraid", v: "김국형" },
-    { title: "데칼코마니", v: "김태희, 이민서, 한봉화" },
-    { title: "이제 안녕!", v: "김도은" },
-    { title: "털어버리자", v: "김소연, 신주안" },
+    { title: "A Thousand Miles", crew: "V. 박유빈 / Eg. 하승현 / B. 이석준 / K1. 김도은 / K2. 김태희 / D. 강윤호" },
+    { title: "첫 눈에 널 사랑할 수는 없었을까", crew: "V. 정현준 / cho. 한진성 / Eg1. 조현모 / Eg2. 조성운 / K. 김재형 / B. 이상훈(36기) / D. 강윤호" },
+    { title: "그댈 마주하는건 힘들어", crew: "V. 김동윤, 이상훈(36기) / Ag. 정현준 / B. 이석준 / K. 권세영 / D. 박유빈" },
+    { title: "뚜빠뚜빠띠", crew: "V. 이석준, 강윤호, 이상훈(36기) / Ag. 이석준 / B. 조형상 / Eg. 권우일 / K. 김재형 / D. 김동윤" },
+    { title: "달춤", crew: "V. 이민서 / cho. 김소연, 강윤호, 김동윤 / Ag. 김동윤 / B. 김소연 / K. 천지인 / Caj. 강윤호" },
+    { title: "Attention", crew: "V. 권세영, 박유빈, 김도은 / Ag. 손은재 / Eg. 이지성 / K. 한진성 / B. 이상훈(36기) / D. 한봉화" },
+    { title: "미로", crew: "V. 하승현 / cho. 김소연 / Eg1. 권우일 / Eg2. 손은재 / B. 김소연 / D. 김승현" },
+    { title: "Don't Be Afraid", crew: "V. 김국형 / Eg1. 이정민 / Eg2. 김국형 / K. 전현서 / B. 정현준 / D. 박유빈" },
+    { title: "데칼코마니", crew: "V. 김태희, 이민서, 한봉화 / Eg. 조성운 / B. 신주안 / K. 천지인 / D. 김승현" },
+    { title: "이제 안녕!", crew: "V. 김도은 / cho. 한진성, 권세영 / Eg1. 이지성 / Eg2. 김국형 / B. 권예설 / K1. 김재형 / K2. 한진성 / D. 김동윤" },
+    { title: "털어버리자", crew: "V. 김소연, 신주안 / cho. 조현모, 김재형 / Ag. 김소연 / Eg. 조현모 / B. 정예원 / K1. 김재형 / K2. 최정원 / D. 이민서" },
   ]},
   { part: "2부", songs: [
-    { title: "인트로", v: "윤범진" },
-    { title: "포인트니모", v: "박수빈" },
-    { title: "청춘찬가", v: "김도영, 윤범진, 전유리, 김혜연" },
-    { title: "시간을 달리네", v: "안수현" },
-    { title: "촛불하나", v: "김두형, 조현서, 김하성, 김창윤, 이재훈" },
-    { title: "야경", v: "윤다영" },
-    { title: "Please Don't Fall", v: "이선우" },
-    { title: "커튼콜", v: "이재훈" },
+    { title: "인투로", crew: "V. 윤범진 / cho. 전현서, 이상훈(36기), 박우진, 김국형 / Eg1. 김국형 / Eg2. 박우진 / K. 전현서 / B. 정현준 / D. 엄진용" },
+    { title: "포인트니모", crew: "V. 박수빈 / Eg1. 박수빈 / Eg2. 심호찬 / K. 권아란 / B. 김수환 / D. 오수빈" },
+    { title: "청춘찬가", crew: "V. 김도영, 윤범진, 전유리, 김혜연 / Eg1. 김태연 / Eg2. 윤범진 / B. 김두형 / K1. 신성용 / K2. 송수연 / D. 하우림" },
+    { title: "시간을 달리네", crew: "V. 안수현 / cho. 김혜연, 김진영 / Ag. 김도영 / Eg1. 윤범진 / Eg2. 김태연 / K. 송수연 / B. 김두형 / D. 하우림" },
+    { title: "촛불하나", crew: "V. 김두형, 조현서, 김하성, 김창윤, 이재훈 / Eg1. 김태연 / Eg2. 윤범진 / K. 신성용 / B. 장희수 / D. 김동윤" },
+    { title: "야경", crew: "V. 윤다영 / cho. 이정주, 이진성 / Eg1. 김태연 / Eg2. 박평재 / K. 이유진 / B. 노재민 / D. 민정현" },
+    { title: "Please Don't Fall", crew: "V. 이선우 / cho. 이정주 / Eg1. 이상훈(29기) / Eg2. 박평재 / K. 이유진 / B. 박우영 / D. 민정현" },
+    { title: "커튼콜", crew: "V. 이재훈 / Ag. 손은재 / Eg. 조현모 / B. 이석준 / K1. 신성용 / K2. 김태희 / D. 김동윤" },
   ]},
   { part: "엔딩", songs: [
-    { title: "엔딩곡 및 단가", v: "파도소리 가족 모두" },
+    { title: "엔딩곡 및 단가", crew: "파도소리 가족 모두" },
   ]},
 ];
 
@@ -66,7 +67,7 @@ const PROGRAM = [
 //   일부공개(Unlisted)로 올려도 사이트에서 잘 재생됩니다.
 const VIDEOS = [
   { id: "", title: "1부 공연", desc: "A Thousand Miles 외 10곡" },
-  { id: "", title: "2부 공연", desc: "인트로 외 7곡" },
+  { id: "", title: "2부 공연", desc: "인투로 외 7곡" },
   { id: "", title: "엔딩곡 및 단가", desc: "파도소리 가족 모두" },
 ];
 
@@ -78,6 +79,3 @@ const PHOTOS = [
   // { src: "photos/002.jpg", caption: "리허설", group: "비하인드" },
 ];
 
-// 팜플렛 페이지 이미지 (assets 폴더)
-const PAMPHLET = Array.from({ length: 11 }, (_, i) =>
-  `assets/pamphlet-${String(i + 1).padStart(2, "0")}.jpg`);
